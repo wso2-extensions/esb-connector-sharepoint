@@ -22,6 +22,7 @@
 <template xmlns="http://ws.apache.org/ns/synapse" name="createFolder">
     <!-- Path Parameter List -->
     <parameter name="siteId" description="The unique identifier of the site."/>
+    <parameter name="driveId" description="The ID of the document library (drive). Leave empty to use the default library of the site."/>
     <parameter name="parentItemId"
                description="The ID of the parent folder. Use &apos;root&apos; for the root directory."/>
     <!-- Request Body Parameter List -->
@@ -32,8 +33,9 @@
     <parameter name="overwriteBody" description="Replace the Message Body in Message Context with the response of the operation."/>
     <sequence>
         <class name="org.wso2.carbon.sharepoint.connector.RestURLBuilder">
-            <property name="operationPath" value="/sites/{siteId}/drive/items/{parentItemId}/children"/>
+            <property name="operationPath" value="/sites/{siteId}/{drive}/items/{parentItemId}/children"/>
             <property name="pathParameters" value="siteId,parentItemId"/>
+            <property name="driveParameter" value="driveId"/>
         </class>
         <payloadFactory media-type="json" template-type="freemarker">
             <format>

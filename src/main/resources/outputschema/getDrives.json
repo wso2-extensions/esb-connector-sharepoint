@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Output Schema for Get Drives Operation",
+  "description": "Output schema for retrieving the document libraries of a site.",
+  "properties": {
+    "payload": {
+      "type": "object",
+      "description": "The main response payload for get drives operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The ID of the drive. Use it as the Drive Id of the drive item operations."
+              },
+              "name": {
+                "type": "string",
+                "description": "The name of the document library."
+              },
+              "description": {
+                "type": "string"
+              },
+              "driveType": {
+                "type": "string"
+              },
+              "createdDateTime": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "lastModifiedDateTime": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "webUrl": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "driveType",
+              "webUrl"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "@odata.nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL to retrieve the next set of results, if more drives exist."
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "headers": {
+      "type": "object",
+      "description": "Transport headers returned by the get drives operation.",
+      "additionalProperties": true
+    },
+    "attributes": {
+      "type": "object",
+      "description": "Metadata about the get drives operation.",
+      "properties": {
+        "statusCode": {
+          "type": "integer",
+          "description": "HTTP status code of the API response.",
+          "minimum": 100,
+          "maximum": 599
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "statusCode"
+      ]
+    }
+  },
+  "required": [
+    "payload",
+    "headers",
+    "attributes"
+  ],
+  "additionalProperties": false
+}

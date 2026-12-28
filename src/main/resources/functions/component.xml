@@ -53,6 +53,10 @@
             <file>getDriveItemById.xml</file>
             <description>Retrieves metadata about the specified file or folder.</description>
         </component>
+        <component name="getDrives">
+            <file>getDrives.xml</file>
+            <description>Retrieves the document libraries (drives) of the specified site.</description>
+        </component>
         <component name="getFolderChildren">
             <file>getFolderChildren.xml</file>
             <description>Retrieves all items within the specified folder.</description>
@@ -81,6 +85,10 @@
         <component name="getRootChildren">
             <file>getRootChildren.xml</file>
             <description>Retrieves all items in the root directory of the drive.</description>
+        </component>
+        <component name="getSiteByPath">
+            <file>getSiteByPath.xml</file>
+            <description>Retrieves a site by its hostname and server-relative path.</description>
         </component>
         <component name="updateFileContent">
             <file>updateFileContent.xml</file>

@@ -21,25 +21,27 @@
 
 <template xmlns="http://ws.apache.org/ns/synapse" name="uploadFile">
     <parameter name="siteId" description="The unique identifier of the site."/>
+    <parameter name="driveId" description="The ID of the document library (drive). Leave empty to use the default library of the site."/>
     <parameter name="parentItemId" description="The ID of the parent folder. Use 'root' for the root directory."/>
     <parameter name="fileName" description="The name of the file."/>
     <parameter name="responseVariable" description="The name of the variable to which the response should be stored."/>
     <parameter name="overwriteBody" description="Replace the Message Body in Message Context with the response of the operation."/>
     <sequence>
         <class name="org.wso2.carbon.sharepoint.connector.RestURLBuilder">
-            <property name="operationPath" value="/sites/{siteId}/drive/items/{parentItemId}:/{fileName}:/content"/>
+            <property name="operationPath" value="/sites/{siteId}/{drive}/items/{parentItemId}:/{fileName}:/content"/>
             <property name="pathParameters" value="siteId,parentItemId,fileName"/>
+            <property name="driveParameter" value="driveId"/>
         </class>
         <property name="DISABLE_CHUNKING" scope="axis2" type="STRING" value="true"/>
         <property name="messageType" value="application/octet-stream" scope="axis2"/>
         <property name="Content-Type" value="application/octet-stream" scope="axis2" type="STRING"/>
         <header name="Accept" value="application/json" scope="transport" action="set"/>
         <header name="Authorization" expression="get-property('_ACCESS_TOKEN_')" scope="transport"/>
-        <send>
+        <call>
             <endpoint>
                 <http method="PUT" uri-template="{uri.var.base}{+uri.var.urlPath}{+uri.var.urlQuery}"/>
             </endpoint>
-        </send>
+        </call>
 
         <!-- Remove unnecessary headers from the response -->
         <header name="request-id" scope="transport" action="remove"/>

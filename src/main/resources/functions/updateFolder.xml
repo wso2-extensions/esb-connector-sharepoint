@@ -22,6 +22,7 @@
 <template xmlns="http://ws.apache.org/ns/synapse" name="updateFolder">
     <!-- Path Parameter List -->
     <parameter name="siteId" description="The unique identifier of the site."/>
+    <parameter name="driveId" description="The ID of the document library (drive). Leave empty to use the default library of the site."/>
     <parameter name="itemId" description="The unique identifier of the item (file or folder)."/>
     <!-- Request Body Parameter List -->
     <parameter name="name" description="The new name for the folder."/>
@@ -29,8 +30,9 @@
     <parameter name="overwriteBody" description="Replace the Message Body in Message Context with the response of the operation."/>
     <sequence>
         <class name="org.wso2.carbon.sharepoint.connector.RestURLBuilder">
-            <property name="operationPath" value="/sites/{siteId}/drive/items/{itemId}"/>
+            <property name="operationPath" value="/sites/{siteId}/{drive}/items/{itemId}"/>
             <property name="pathParameters" value="siteId,itemId"/>
+            <property name="driveParameter" value="driveId"/>
         </class>
         <payloadFactory media-type="json" template-type="freemarker">
             <format>
