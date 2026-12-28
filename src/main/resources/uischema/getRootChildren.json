@@ -39,6 +39,17 @@
                     "required": "true",
                     "helpTip": "The unique identifier of the site."
                   }
+                },
+                {
+                  "type": "attribute",
+                  "value": {
+                    "name": "driveId",
+                    "displayName": "Drive Id",
+                    "inputType": "stringOrExpression",
+                    "defaultValue": "",
+                    "required": "false",
+                    "helpTip": "The ID of the document library (drive). Leave empty to use the default library of the site. Use Get Drives to find the ID."
+                  }
                 }
               ]
             }
